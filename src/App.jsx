@@ -1,32 +1,41 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-
+import GamePlace from './components/gamePlace'
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className='w-[80%] mx-auto pt-20 overflow-hidden'>
+
+      {/* <section id='gamePlace' 
+      className='flex'> 
+        <div className="player">
+          <h3>player 1</h3>
+          <h1 className='score'>0</h1>
+          <div className="dice">
+            <img src='./dice-3.png' alt='dice' />
+          </div>
+          <div className="scoreBox">
+            <h4 className='current'>current</h4>
+            <p className='sumNumber'>0</p>
+          </div>
+        </div>
+
+        <div className="player bg-itemBgActive">
+          <h3>player 2</h3>
+          <h1 className='score'>0</h1>
+          <div className="dice">
+            <img src='./dice-3.png' alt='dice' />
+          </div>
+          <div className="scoreBox bg-primary">
+            <h4 className='current'>current</h4>
+            <p className='sumNumber'>0</p>
+          </div>
+        </div>
+      </section> */}
+
+        <GamePlace/>
+      <section id='gameHistory'>
+        {/* <h3>ya3231</h3> */}
+      </section>
+    </div>
   )
 }
 
