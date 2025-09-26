@@ -16,6 +16,7 @@
   #root {
     font-family: Arial, Helvetica, sans-serif;
     background-image: linear-gradient(315deg, #753682 0%, #bf2e34 100%);
+    perspective: 800px;
 
     /**___ when open dev tool in browser bgColor wont't work well ___ **/
     @apply w-full h-[100vh] text-text-color
@@ -25,6 +26,7 @@
   h3 {
     @apply text-4xl uppercase
   }
+
   button {
     @apply bg-[#ffffffaa] px-6 py-2 rounded-4xl absolute cursor-pointer
   }
@@ -40,15 +42,15 @@
 
 @layer components {
   .player {
-    @apply bg-itemBg grid justify-items-center py-20 gap-4 flex-1
+    @apply bg-itemBg grid justify-items-center py-20 gap-6 flex-1
   }
 
   .score {
     @apply text-6xl text-primary
   }
 
-  .dice {
-    @apply w-30 rounded-md overflow-hidden
+  .dice-con {
+    @apply w-25 h-25 rounded-md overflow-hidden
   }
 
   .scoreBox {
@@ -70,8 +72,8 @@
   /*** ________ dice ________ ***/
   /* #region */
   .dice {
-    position: relative;
-    width: 100px;
+    position: absolute;
+    width:  100px;
     height: 100px;
     transform-style: preserve-3d;
     transition: transform 1s;
@@ -85,17 +87,6 @@
     border-radius: 20px;
     background-color: #f25f5c;
     box-shadow: inset 2px 2px #d90429;
-  }
-
-  .dice-one {
-    position: absolute;
-    left: 150px;
-  }
-
-  .dice-two {
-    position: absolute;
-    left: -50px;
-
   }
 
   .side {
@@ -137,24 +128,24 @@
     transform: rotateX(720deg) rotateZ(-720deg);
   }
 
-  .show-6 {
+  .show-2 {
     transform: rotateX(-900deg) rotateZ(1080deg);
   }
 
   .show-3 {
-    transform: rotateY(-450deg) rotateZ(-1440deg);
-  }
-
-  .show-4 {
     transform: rotateY(810deg) rotateZ(720deg);
   }
 
-  .show-5 {
+  .show-4 {
     transform: rotateX(-810deg) rotateZ(-1080deg);
   }
 
-  .show-2 {
+  .show-5 {
     transform: rotateX(450deg) rotateZ(-720deg);
+  }
+
+  .show-6 {
+    transform: rotateY(-450deg) rotateZ(-1440deg);
   }
 
   .two-1,
@@ -205,6 +196,7 @@
     top: 50%;
     left: 80%;
   }
+
   /* #endregion */
 
 }

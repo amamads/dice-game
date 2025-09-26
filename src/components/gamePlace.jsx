@@ -4,9 +4,10 @@ import Dice from "./dice";
 
 function GamePlace() {
 
-    const DiceEl = useRef();
+    const dice1El = useRef();
+    const dice2El = useRef();
     function rollDice() {
-        function throwDice(min, max) {
+        function throwDice() {
             const range = 6;
             const maxValid = Math.floor(0xFFFFFFFF / range) * range;
             const u32 = new Uint32Array(1);
@@ -17,16 +18,19 @@ function GamePlace() {
             } while (val >= maxValid);
             return 1 + (val % range);
         }
-        console.log(throwDice());
-        // var diceOne = Math.floor((Math.random() * 6) + 1);
-        // console.log(diceOne + ' ' + diceTwo);
-        // console.log(DiceEl.current);
-        // for (var i = 1; i <= 6; i++) {
-        //     DiceEl.current.classList.remove('show-' + i);
-        //     if (throwDice() === i) {
-        //         DiceEl.current.classList.add('show-' + i);
-        //     }
-        // }
+        // var diceNum = throwDice();
+        for (var i = 1; i <= 6; i++) {
+            dice1El.current.classList.remove('show-' + i);
+            if (throwDice() === i) {
+                dice1El.current.classList.add('show-' + i);
+            }
+        }
+        for (var i = 1; i <= 6; i++) {
+            dice2El.current.classList.remove('show-' + i);
+            if (throwDice() === i) {
+                dice2El.current.classList.add('show-' + i);
+            }
+        }
     }
 
     return (
@@ -35,9 +39,8 @@ function GamePlace() {
             <div className="player">
                 <h3>player 1</h3>
                 <h1 className='score'>0</h1>
-                <div className="dice">
-                    {/* <Dice /> */}
-                    <Dice ref={DiceEl} />
+                <div className="dice-con">
+                    <Dice ref={dice1El} />
                 </div>
                 <div className="scoreBox">
                     <h4 className='current'>current</h4>
@@ -48,8 +51,8 @@ function GamePlace() {
             <div className="player bg-itemBgActive">
                 <h3>player 2</h3>
                 <h1 className='score'>0</h1>
-                <div className="dice">
-                    <img src='./dice-3.png' alt='dice' />
+                <div className="dice-con">
+                    <Dice ref={dice2El} />
                 </div>
                 <div className="scoreBox bg-primary">
                     <h4 className='current'>current</h4>
