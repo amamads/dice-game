@@ -16,7 +16,6 @@
   #root {
     font-family: Arial, Helvetica, sans-serif;
     background-image: linear-gradient(315deg, #753682 0%, #bf2e34 100%);
-    perspective: 800px;
 
     /**___ when open dev tool in browser bgColor wont't work well ___ **/
     @apply w-full h-[100vh] text-text-color

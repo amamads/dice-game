@@ -1,63 +1,81 @@
 import { useState, useRef } from "react";
 import Dice from "./dice";
 
+// console.log((3+1)%2 || 2);
 
 function GamePlace() {
     const [playerTurn, setPlayerTurn] = useState(1);
-    const [scores, setScores] = useState(0)
-    const [curentScore, setcurentScore] = useState(0)
+
+    const [p1Scores, setP1Scores] = useState(0)
+    const [p2Scores, setP2Scores] = useState(0)
+    
+    const [p1CurentScore, setP1CurentScore] = useState(0)
+    const [p2CurentScore, setP2CurentScore] = useState(0)
+
+    const [isPlaying, setIsPlaying] = useState(false)
 
     const dice1El = useRef();
     const dice2El = useRef();
-    function rollDice() {
-        function throwDice() {
-            const range = 6;
-            const maxValid = Math.floor(0xFFFFFFFF / range) * range;
-            const u32 = new Uint32Array(1);
-            let val;
-            do {
-                crypto.getRandomValues(u32);
-                val = u32[0];
-            } while (val >= maxValid);
-            return 1 + (val % range);
-        }
-        var diceNum = throwDice();
-        for (var i = 1; i <= 6; i++) {
-            dice1El.current.classList.remove('show-' + i);
-            if (diceNum === i) {
 
-                // *______ when the dice number is duplicate give it animation ______*
-                if (curentScore === diceNum) {
-                    const index = i;
-                    dice1El.current.classList.add('show-rotate');
-                    setTimeout(() => {
-                        dice1El.current.classList.remove('show-rotate');
-                        dice1El.current.classList.add('show-' + index);
-                    }, 500)
-                } else {
-                    const tranNum = (i + 9) % 6;
-                    dice1El.current.classList.add('show-' + i);
-                }
-
-                setTimeout(() => {
-                    setcurentScore(diceNum);
-                    setScores(prev => prev + diceNum)
-                }, 1000);
+    function rollDice(diceEl, setCurentScore, setScores) {
+        return () => {
+            function throwDice() {
+                const range = 6;
+                const maxValid = Math.floor(0xFFFFFFFF / range) * range;
+                const u32 = new Uint32Array(1);
+                let val;
+                do {
+                    crypto.getRandomValues(u32);
+                    val = u32[0];
+                } while (val >= maxValid);
+                return 1 + (val % range);
             }
+            var diceNum = throwDice();
+            for (var i = 1; i <= 6; i++) {
+                diceEl.current.classList.remove('show-' + i);
+                if (diceNum === i) {
+
+                    // *______ when the dice number is duplicate give it animation ______*
+                    if (p1CurentScore === diceNum) {
+                        const index = i;
+                        diceEl.current.classList.add('show-rotate');
+                        setTimeout(() => {
+                            diceEl.current.classList.remove('show-rotate');
+                            diceEl.current.classList.add('show-' + index);
+                        }, 500)
+                    } else {
+                        const tranNum = (i + 9) % 6;
+                        diceEl.current.classList.add('show-' + i);
+                    }
+
+                    setTimeout(() => {
+                        setCurentScore(diceNum);
+                        setScores(prev => prev + diceNum)
+                    }, 1000);
+                }
+            }
+            const diceAudio = new Audio('./dice-audio.mp3');
+            diceAudio.play();
         }
-        const diceAudio = new Audio('./dice-audio.mp3');
-        diceAudio.play();
     }
+    const rollDice1 = rollDice(dice1El,setP1CurentScore,setP1Scores);
+    const rollDice2 = rollDice(dice2El,setP2CurentScore,setP2Scores)
 
 
-    function playerTurnFn() {
-        rollDice();
-        // setTimeout(() => {
-        //     rollDice();
-        // }, 2000);
-        // setTimeout(() => {
-        //     rollDice();
-        // }, 4000);
+    function doTurn(dice) {
+        if(isPlaying) return;
+        setIsPlaying(true);
+        dice();
+        setTimeout(() => {
+            dice();
+        }, 2000);
+        setTimeout(() => {
+            dice();
+        }, 4000);
+        setTimeout(() => {
+            setPlayerTurn((playerTurn+1)%2 || 2)
+            setIsPlaying(false);
+        }, 6000);
     }
 
     return (
@@ -65,25 +83,25 @@ function GamePlace() {
             className='flex overflow-hidden rounded-xl shadow-2xl relative'>
             <div className={`player ${playerTurn === 1 ? 'bg-itemBgActive' : ''}`}>
                 <h3>player 1</h3>
-                <h1 className='score'>{curentScore}</h1>
+                <h1 className='score'>{p1Scores}</h1>
                 <div className="dice-con">
                     <Dice ref={dice1El} />
                 </div>
                 <div className={`score-box ${playerTurn === 1 ? 'bg-primary' : ''}`}>
                     <h4 className='current'>current</h4>
-                    <p className='sumNumber'>{scores}</p>
+                    <p className='sumNumber'>{p1CurentScore}</p>
                 </div>
             </div>
 
             <div className={`player ${playerTurn === 2 ? 'bg-itemBgActive' : ''}`}>
                 <h3>player 2</h3>
-                <h1 className='score'>0</h1>
+                <h1 className='score'>{p2Scores}</h1>
                 <div className="dice-con">
                     <Dice ref={dice2El} />
                 </div>
                 <div className={`score-box ${playerTurn === 2 ? 'bg-primary' : ''}`}>
                     <h4 className='current'>current</h4>
-                    <p className='sumNumber'>0</p>
+                    <p className='sumNumber'>{p2CurentScore}</p>
                 </div>
             </div>
 
@@ -91,7 +109,7 @@ function GamePlace() {
                 className="absolute grid justify-items-center left-[50%] translate-x-[-50%] h-full w-full">
                 <button className="btn top-[5%]">🔁 NEW GAME</button>
                 <button className="btn bottom-[25%]"
-                    onClick={playerTurnFn}
+                    onClick={()=>playerTurn ===1?doTurn(rollDice1):doTurn(rollDice2)}
                 >🎲 ROLL DICE</button>
                 <button className="btn bottom-[15%]">📥 HOLD</button>
             </div>
