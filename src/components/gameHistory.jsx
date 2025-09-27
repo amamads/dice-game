@@ -1,4 +1,4 @@
-function GameHistory() {
+function GameHistory({p1Scores,p2Scores}) {
     return (
         <section id="gameHistory">
             <table className="bg-[#b67794] w-full overflow-hidden rounded-xl  text-center shadow-2xl">
@@ -13,8 +13,8 @@ function GameHistory() {
                 </thead>
                 <tbody>
                     <tr>
-                        <td>0</td>
-                        <td>0</td>
+                        <td>{p1Scores[0]}</td>
+                        <td>{p2Scores[0]}</td>
                     </tr>
                     <tr>
                         <td>0</td>

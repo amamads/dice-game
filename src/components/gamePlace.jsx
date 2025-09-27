@@ -3,12 +3,11 @@ import Dice from "./dice";
 
 // console.log((3+1)%2 || 2);
 
-function GamePlace() {
+function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
     const [playerTurn, setPlayerTurn] = useState(1);
+    const [round, setRound] = useState(1)
 
-    const [p1Scores, setP1Scores] = useState(0)
-    const [p2Scores, setP2Scores] = useState(0)
-    
+
     const [p1CurentScore, setP1CurentScore] = useState(0)
     const [p2CurentScore, setP2CurentScore] = useState(0)
 
@@ -50,7 +49,12 @@ function GamePlace() {
 
                     setTimeout(() => {
                         setCurentScore(diceNum);
-                        setScores(prev => prev + diceNum)
+
+                        setScores(prev => {
+                            prev[round - 1] += diceNum
+                            return prev;
+                        })
+                        // setScores(prev => prev + diceNum)
                     }, 1000);
                 }
             }
@@ -58,12 +62,15 @@ function GamePlace() {
             diceAudio.play();
         }
     }
-    const rollDice1 = rollDice(dice1El,setP1CurentScore,setP1Scores);
-    const rollDice2 = rollDice(dice2El,setP2CurentScore,setP2Scores)
+    const rollDice1 = rollDice(dice1El, setP1CurentScore, setP1Scores);
+    const rollDice2 = rollDice(dice2El, setP2CurentScore, setP2Scores)
 
 
     function doTurn(dice) {
-        if(isPlaying) return;
+        // console.log(p1Scores);
+        // setP1Scores(22);
+        // console.log(p1Scores);
+        if (isPlaying) return;
         setIsPlaying(true);
         dice();
         setTimeout(() => {
@@ -73,17 +80,19 @@ function GamePlace() {
             dice();
         }, 4000);
         setTimeout(() => {
-            setPlayerTurn((playerTurn+1)%2 || 2)
+            setPlayerTurn((playerTurn + 1) % 2 || 2)
             setIsPlaying(false);
         }, 6000);
     }
+// 4400271277
+
 
     return (
         <section id='gamePlace'
             className='flex overflow-hidden rounded-xl shadow-2xl relative'>
             <div className={`player ${playerTurn === 1 ? 'bg-itemBgActive' : ''}`}>
                 <h3>player 1</h3>
-                <h1 className='score'>{p1Scores}</h1>
+                <h1 className='score'>{p1Scores[round - 1]}</h1>
                 <div className="dice-con">
                     <Dice ref={dice1El} />
                 </div>
@@ -95,7 +104,7 @@ function GamePlace() {
 
             <div className={`player ${playerTurn === 2 ? 'bg-itemBgActive' : ''}`}>
                 <h3>player 2</h3>
-                <h1 className='score'>{p2Scores}</h1>
+                <h1 className='score'>{p2Scores[round - 1]}</h1>
                 <div className="dice-con">
                     <Dice ref={dice2El} />
                 </div>
@@ -109,7 +118,7 @@ function GamePlace() {
                 className="absolute grid justify-items-center left-[50%] translate-x-[-50%] h-full w-full">
                 <button className="btn top-[5%]">🔁 NEW GAME</button>
                 <button className="btn bottom-[25%]"
-                    onClick={()=>playerTurn ===1?doTurn(rollDice1):doTurn(rollDice2)}
+                    onClick={() => playerTurn === 1 ? doTurn(rollDice1) : doTurn(rollDice2)}
                 >🎲 ROLL DICE</button>
                 <button className="btn bottom-[15%]">📥 HOLD</button>
             </div>
