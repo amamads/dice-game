@@ -12,7 +12,7 @@ const Dice = forwardRef((props, ref) => {
     // }));
 
     return (
-        <div className="dice" ref={ref}>
+        <div className="dice show-1" ref={ref}>
             <div id="dice-one-side-one" className='side one'>
                 <div className="dot one-1"></div>
             </div>

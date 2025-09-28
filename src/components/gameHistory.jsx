@@ -1,4 +1,14 @@
+import { useEffect } from "react"
+
 function GameHistory({p1Scores,p2Scores}) {
+
+    useEffect(e=>{
+        // console.log(p1Scores);
+        // console.log(p2Scores);
+        // console.log(p1Scores);
+        // console.log(p2Scores);
+    },[p1Scores])
+
     return (
         <section id="gameHistory">
             <table className="bg-[#b67794] w-full overflow-hidden rounded-xl  text-center shadow-2xl">
@@ -17,12 +27,12 @@ function GameHistory({p1Scores,p2Scores}) {
                         <td>{p2Scores[0]}</td>
                     </tr>
                     <tr>
-                        <td>0</td>
-                        <td>0</td>
+                        <td>{p1Scores[1]}</td>
+                        <td>{p2Scores[1]}</td>
                     </tr>
                     <tr>
-                        <td>0</td>
-                        <td>0</td>
+                        <td>{p1Scores[2]}</td>
+                        <td>{p2Scores[2]}</td>
                     </tr>
                 </tbody>
             </table>

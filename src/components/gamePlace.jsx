@@ -1,20 +1,52 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Dice from "./dice";
 
-// console.log((3+1)%2 || 2);
-
 function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
-    const [playerTurn, setPlayerTurn] = useState(1);
     const [round, setRound] = useState(1)
-
+    const [playerTurn, setPlayerTurn] = useState(1);
+    const [isPlaying, setIsPlaying] = useState(false)
 
     const [p1CurentScore, setP1CurentScore] = useState(0)
     const [p2CurentScore, setP2CurentScore] = useState(0)
 
-    const [isPlaying, setIsPlaying] = useState(false)
-
     const dice1El = useRef();
     const dice2El = useRef();
+
+    // useEffect(() => {
+    //     setTimeout(() => {
+    //         console.log(`round:${round}`);
+    //         console.log(`playTurn:${playerTurn}`);
+    //         console.log(p1Scores);
+    //         console.log(p2Scores);
+    //         console.log('------------------');
+    //     }, 2000);
+    // }, [round, playerTurn])
+
+
+    // *______ set and get local stroage funcation is worked ______*
+    const [sglWorked, setsglWorked] = useState(false)
+
+    function setAndGetToLoaclStorage() {
+        window.addEventListener('beforeunload', e => {
+            localStorage.setItem('p1Scores', JSON.stringify(p1Scores))
+            localStorage.setItem('p2Scores', JSON.stringify(p2Scores))
+
+            localStorage.setItem('round', JSON.stringify(round))
+            localStorage.setItem('playerTurn', JSON.stringify(playerTurn))
+        })
+        window.addEventListener('load', e => {
+            setP1Scores(JSON.parse(localStorage.getItem('p1Scores')))
+            setP2Scores(JSON.parse(localStorage.getItem('p2Scores')))
+
+            setRound(JSON.parse(localStorage.getItem('round')))
+            setPlayerTurn(JSON.parse(localStorage.getItem('playerTurn')))
+        })
+    }
+    if (!sglWorked) {
+        setAndGetToLoaclStorage();
+        setsglWorked(true)
+        console.log('asdf');
+    }
 
     function rollDice(diceEl, setCurentScore, setScores) {
         return () => {
@@ -29,13 +61,15 @@ function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
                 } while (val >= maxValid);
                 return 1 + (val % range);
             }
-            var diceNum = throwDice();
+            var diceNum = 1;
+            // var diceNum = throwDice();
             for (var i = 1; i <= 6; i++) {
                 diceEl.current.classList.remove('show-' + i);
                 if (diceNum === i) {
-
                     // *______ when the dice number is duplicate give it animation ______*
+                    console.log(object);
                     if (p1CurentScore === diceNum) {
+                        console.log('object');
                         const index = i;
                         diceEl.current.classList.add('show-rotate');
                         setTimeout(() => {
@@ -51,10 +85,10 @@ function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
                         setCurentScore(diceNum);
 
                         setScores(prev => {
-                            prev[round - 1] += diceNum
-                            return prev;
+                            const newScore = [...prev];
+                            newScore[round - 1] += diceNum
+                            return newScore;
                         })
-                        // setScores(prev => prev + diceNum)
                     }, 1000);
                 }
             }
@@ -63,13 +97,31 @@ function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
         }
     }
     const rollDice1 = rollDice(dice1El, setP1CurentScore, setP1Scores);
-    const rollDice2 = rollDice(dice2El, setP2CurentScore, setP2Scores)
+    const rollDice2 = rollDice(dice2El, setP2CurentScore, setP2Scores);
 
+
+
+    // *______ for test ______*
+    // function doTurn(dice) {
+    //     if (isPlaying) return;
+    //     setIsPlaying(true);
+    //     dice();
+    //     setTimeout(() => {
+    //         dice();
+    //     }, 100);
+    //     setTimeout(() => {
+    //         dice();
+    //     }, 300);
+    //     setTimeout(() => {
+    //         if (playerTurn === 2)
+    //             setTimeout(() => { setRound(prev => prev + 1) }, 500);
+
+    //         setPlayerTurn((playerTurn + 1) % 2 || 2)
+    //         setIsPlaying(false);
+    //     }, 300);
+    // }
 
     function doTurn(dice) {
-        // console.log(p1Scores);
-        // setP1Scores(22);
-        // console.log(p1Scores);
         if (isPlaying) return;
         setIsPlaying(true);
         dice();
@@ -80,12 +132,20 @@ function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
             dice();
         }, 4000);
         setTimeout(() => {
+            if (playerTurn === 2) setRound(prev => prev + 1)
             setPlayerTurn((playerTurn + 1) % 2 || 2)
             setIsPlaying(false);
         }, 6000);
     }
-// 4400271277
 
+    function reStart() {
+        localStorage.clear()
+        setP1Scores([0, 0, 0])
+        setP2Scores([0, 0, 0])
+        setRound(1)
+        setPlayerTurn(1);
+        setTimeout(() => location.reload(), 10);
+    }
 
     return (
         <section id='gamePlace'
@@ -116,11 +176,14 @@ function GamePlace({ p1Scores, setP1Scores, p2Scores, setP2Scores }) {
 
             <div id="btns"
                 className="absolute grid justify-items-center left-[50%] translate-x-[-50%] h-full w-full">
-                <button className="btn top-[5%]">🔁 NEW GAME</button>
+                <button className="btn top-[5%]"
+                    onClick={reStart}>🔁 NEW GAME</button>
+                <button className="btn bottom-[15%]"
+                    onClick={rollDice1}
+                >🎲 DICE 1</button>
                 <button className="btn bottom-[25%]"
                     onClick={() => playerTurn === 1 ? doTurn(rollDice1) : doTurn(rollDice2)}
                 >🎲 ROLL DICE</button>
-                <button className="btn bottom-[15%]">📥 HOLD</button>
             </div>
         </section>
     )

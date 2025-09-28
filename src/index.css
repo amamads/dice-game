@@ -41,8 +41,8 @@
 
 @layer components {
   .player {
-    @apply bg-itemBg grid justify-items-center py-20 gap-6 flex-1
-  }
+    @apply bg-itemBg grid justify-items-center py-20 gap-6 flex-1 duration-150 transition
+  } 
 
   .score {
     @apply text-6xl text-primary
