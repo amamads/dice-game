@@ -2,10 +2,8 @@
 
 @theme {
   --color-text-color: #333;
-  /* --color-itemBg:#d8afbf; */
   --color-itemBg: rgba(255, 255, 255, 0.35);
   --color-tableBg: rgba(255, 255, 255, 0.4);
-  /* --color-itemBg:#c37a8e; */
   --color-itemBgActive: #d8afbf;
   --color-primary: #c7365f;
   --color-primary2: #c6446a;
@@ -13,12 +11,15 @@
 }
 
 @layer base {
+  body{
+    background-image: linear-gradient(315deg, #753682 0%, #bf2e34 100%);
+    /* height: 100vh; */
+  }
   #root {
     font-family: Arial, Helvetica, sans-serif;
-    background-image: linear-gradient(315deg, #753682 0%, #bf2e34 100%);
 
     /**___ when open dev tool in browser bgColor wont't work well ___ **/
-    @apply w-full h-[100vh] text-text-color
+    @apply w-full text-text-color
     /* @apply w-full h-[100%] text-text-color */
   }
 
@@ -65,7 +66,7 @@
   }
 
   .btn {
-    @apply bg-[#ffffffaa] px-6 py-2 rounded-4xl absolute cursor-pointer
+    @apply bg-[#ffffffaa] px-6 py-2 rounded-4xl absolute cursor-pointer max-sm:text-xs
   }
 
   /*** ________ dice ________ ***/
@@ -147,7 +148,7 @@
     transform: rotateY(-450deg) rotateZ(-1440deg);
   }
   .show-rotate {
-    transform: rotateY(0deg) rotateZ(0deg);
+    transform: rotateY(100deg) rotateZ(-100deg);
   }
 
   .two-1,

@@ -1,18 +1,8 @@
 import React, { useRef, forwardRef, useImperativeHandle } from "react";
 
 const Dice = forwardRef((props, ref) => {
-    // state داخلی مثلا
-    // const roll = () => {
-    //     console.log("🎲 Dice rolled!");
-    // };
-
-    // // چیزهایی که والد بتونه از بیرون صدا بزنه
-    // useImperativeHandle(ref, () => ({
-    //     roll
-    // }));
-
     return (
-        <div className="dice show-1" ref={ref}>
+        <div className="dice show-3" ref={ref}>
             <div id="dice-one-side-one" className='side one'>
                 <div className="dot one-1"></div>
             </div>
